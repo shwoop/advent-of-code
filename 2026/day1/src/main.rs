@@ -5,7 +5,7 @@ use std::io::BufReader;
 mod part1;
 mod part2;
 
-fn main()  -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let file = File::open("input.txt")?;
     let reader = BufReader::new(file);
 
@@ -17,4 +17,5 @@ fn main()  -> Result<(), Box<dyn std::error::Error>> {
         println!("result 1 is {}", result);
     }
 
-    Ok(())}
+    Ok(())
+}

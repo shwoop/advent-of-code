@@ -1,6 +1,6 @@
+use std::collections::HashMap;
 use std::io::BufRead;
-use std::collections::{HashMap};
-use std::vec::{Vec};
+use std::vec::Vec;
 
 #[derive(Debug)]
 pub struct Acca {
@@ -10,31 +10,39 @@ pub struct Acca {
 
 pub fn part2<R: BufRead>(reader: R) -> Result<i32, Box<dyn std::error::Error>> {
     // count our keys
-    let m = reader.lines().into_iter().fold(HashMap::new(), | mut acc, c | {
-        *acc.entry(c.unwrap()).or_insert(0) += 1;
-        acc
-    });
+    let m = reader
+        .lines()
+        .into_iter()
+        .fold(HashMap::new(), |mut acc, c| {
+            *acc.entry(c.unwrap()).or_insert(0) += 1;
+            acc
+        });
 
-    
-    let aa = m.into_iter().fold(Acca{map: HashMap::new(), top_counts: Vec::new()}, | mut acc, (k, v) | {
-        // record 3 largest by appending our new count, sorting, taking uniques, then limiting to 3.
-        acc.top_counts.push(v);
-        acc.top_counts.sort();
-        // part 2 no need to reverse
-        // acc.top_counts.reverse();
-        acc.top_counts.dedup();
-        acc.top_counts.truncate(3);
+    let aa = m.into_iter().fold(
+        Acca {
+            map: HashMap::new(),
+            top_counts: Vec::new(),
+        },
+        |mut acc, (k, v)| {
+            // record 3 largest by appending our new count, sorting, taking uniques, then limiting to 3.
+            acc.top_counts.push(v);
+            acc.top_counts.sort();
+            // part 2 no need to reverse
+            // acc.top_counts.reverse();
+            acc.top_counts.dedup();
+            acc.top_counts.truncate(3);
 
-        if acc.top_counts.contains(&v) {
-            // if one of top 3, record
-            acc.map.entry(v).or_insert(Vec::new()).push(k);
-        } else {
-            // if outside top 3, we don't care about any old records.
-            acc.map.remove(&v);
-        }
+            if acc.top_counts.contains(&v) {
+                // if one of top 3, record
+                acc.map.entry(v).or_insert(Vec::new()).push(k);
+            } else {
+                // if outside top 3, we don't care about any old records.
+                acc.map.remove(&v);
+            }
 
-        acc
-    });
+            acc
+        },
+    );
 
     let mut r = 1;
     let mut n = 3;
@@ -44,7 +52,7 @@ pub fn part2<R: BufRead>(reader: R) -> Result<i32, Box<dyn std::error::Error>> {
             r *= v.parse::<i32>().unwrap();
             n -= 1;
             if n == 0 {
-                break 'out
+                break 'out;
             }
         }
     }
